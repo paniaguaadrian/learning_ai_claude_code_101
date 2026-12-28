@@ -34,4 +34,6 @@ Las instrucciones de cada paso están en `roles/`. Haz solo el paso que te pidan
 
 ## Cómo se arranca y se prueba
 
-Aún por definir. Quien monte el proyecto escribe aquí los comandos exactos.
+- **Abrir la app:** doble clic en `index.html` (o `open index.html`). No hay que instalar nada ni tener internet.
+- **Probar a mano:** pulsa «Dame una excusa»; debe aparecer una excusa debajo del botón.
+- **Pruebas automáticas:** `node --test prueba.js` (solo para desarrollar; la app no necesita Node).

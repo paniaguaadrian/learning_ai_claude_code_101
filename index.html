@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generador de excusas absurdas</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 4rem auto; padding: 0 1rem; text-align: center; }
+    button { font-size: 1.2rem; padding: 0.6rem 1.2rem; cursor: pointer; }
+    #excusa { font-size: 1.4rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <h1>Generador de excusas absurdas</h1>
+  <button id="boton" type="button">Dame una excusa</button>
+  <p id="excusa" aria-live="polite"></p>
+
+  <script>
+    const excusas = [
+      "Mi gato ha cambiado la contraseña del despertador.",
+      "Una paloma me ha pedido indicaciones y no sabía cómo acabar la conversación.",
+      "Se me ha quedado el lunes atascado en la puerta.",
+      "Estaba esperando a que el microondas terminara de reflexionar.",
+      "Mis calcetines se han declarado en huelga, cada uno por su lado.",
+      "El ascensor solo quería subir en sentido figurado.",
+      "He tenido que mediar en una pelea entre la tostadora y el pan.",
+      "Mi sombra se ha dormido y no quería salir sin ella.",
+      "Un caracol me adelantó y necesité un rato para asumirlo.",
+      "El wifi de mi casa se ha ido a buscarse a sí mismo.",
+      "Confundí el paraguas con un compromiso y lo dejé para mañana.",
+      "Mi planta me estaba contando algo muy largo."
+    ];
+
+    const boton = document.getElementById("boton");
+    const texto = document.getElementById("excusa");
+
+    boton.addEventListener("click", () => {
+      texto.textContent = excusas[Math.floor(Math.random() * excusas.length)];
+    });
+  </script>
+</body>
+</html>
