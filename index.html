@@ -14,6 +14,7 @@
   <h1>Generador de excusas absurdas</h1>
   <button id="boton" type="button">Dame una excusa</button>
   <p id="excusa" aria-live="polite"></p>
+  <p>Excusas pedidas: <span id="contador">0</span></p>
 
   <script>
     const excusas = [
@@ -34,7 +35,9 @@
     const boton = document.getElementById("boton");
     const texto = document.getElementById("excusa");
 
+    const contador = document.getElementById("contador");
     let anterior = -1;
+    let pedidas = 0;
 
     boton.addEventListener("click", () => {
       // A partir de la segunda vez se sortea entre todas menos la anterior.
@@ -43,6 +46,8 @@
       if (anterior >= 0 && elegida >= anterior) elegida++;
       anterior = elegida;
       texto.textContent = excusas[elegida];
+      pedidas++;
+      contador.textContent = pedidas;
     });
   </script>
 </body>

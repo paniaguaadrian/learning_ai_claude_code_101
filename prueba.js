@@ -12,12 +12,13 @@ function abrir(azar) {
   let pulsar;
   const texto = { textContent: "" };
   const boton = { addEventListener: (_, funcion) => { pulsar = funcion; } };
-  const document = { getElementById: (id) => ({ boton, excusa: texto })[id] };
+  const contador = { textContent: "0" };
+  const document = { getElementById: (id) => ({ boton, excusa: texto, contador })[id] };
   const Math_ = Object.create(Math);
   Math_.random = () => azar;
   const script = html.match(/<script>([\s\S]*)<\/script>/)[1];
   const excusas = vm.runInNewContext(script + "\nexcusas;", { document, Math: Math_ });
-  return { excusas, texto, pulsar: () => pulsar() };
+  return { excusas, texto, contador, pulsar: () => pulsar() };
 }
 
 test("hay al menos 10 excusas distintas", () => {
@@ -45,6 +46,15 @@ test("en 30 pulsaciones nunca sale la misma dos veces seguidas", () => {
       assert.notStrictEqual(pagina.texto.textContent, antes);
       antes = pagina.texto.textContent;
     }
+  }
+});
+
+test("el contador empieza en 0 y suma 1 con cada pulsación", () => {
+  assert.match(html, /<span id="contador">0<\/span>/);
+  const pagina = abrir(0);
+  for (let i = 1; i <= 30; i++) {
+    pagina.pulsar();
+    assert.strictEqual(String(pagina.contador.textContent), String(i));
   }
 });
 
