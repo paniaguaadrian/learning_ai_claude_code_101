@@ -2,6 +2,10 @@
 
 Lo más reciente, arriba. Cada decisión lleva fecha, qué se eligió y por qué.
 
+## 2026-12-28: proyecto cerrado tras la primera tarea
+
+Adrian probó la app en el navegador, funciona y decide cerrar el proyecto. «No repetir la excusa anterior» y «Contador de excusas» quedan sin hacer.
+
 ## 2026-12-28: un único index.html sin dependencias
 
 La app (un generador de excusas absurdas) se hace con HTML, CSS y JavaScript dentro de un solo archivo. Se abre con doble clic, funciona sin internet y es lo más sencillo para probar el flujo. Se descartan Python en consola (menos visual) y Vite (añade instalación y dependencias).
