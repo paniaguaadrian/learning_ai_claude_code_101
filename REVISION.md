@@ -1,6 +1,6 @@
 # Revisión
 
-Estado: Por revisar
+Estado: Nada que revisar
 
 ## Tarea
 
@@ -24,3 +24,11 @@ Comprobado al construir: las 3 pruebas pasan. En Chrome sin ventana, abriendo el
 - Puede salir la misma excusa dos veces seguidas. Es la siguiente tarea del plan.
 - `prueba.js` es un segundo archivo. La app sigue siendo solo `index.html`, como dice `DECISIONES.md`.
 - La idea habla de «23 AIs»; la investigación supone que es una errata por las tres IA.
+
+## Resultado
+
+Sin fallos que corregir en «Botón que da una excusa». Revisé los cambios de Git y confirmé que `index.html` contiene todo lo necesario para funcionar sin conexión y que `AGENTS.md` explica cómo abrirlo y probarlo.
+
+Pasaron las 3 pruebas de `node --test prueba.js`. Además, simulé clics en Node con valores de azar controlados y comprobé que el botón puede mostrar cada una de las 12 excusas distintas. No repetí la prueba en navegador ni el doble clic desde Finder.
+
+Evitar repeticiones consecutivas corresponde a la siguiente tarea del plan.
