@@ -1,6 +1,6 @@
 # Revisión
 
-Estado: Por revisar
+Estado: Nada que revisar
 
 ## Tarea
 
@@ -22,3 +22,9 @@ Comprobado al construir: las 4 pruebas pasan. En Chrome sin ventana, sobre una c
 ## Dudas
 
 - Una excusa puede volver a salir después de otra distinta. La tarea solo pide que no salga dos veces seguidas.
+
+## Resultado
+
+Sin fallos que corregir. Revisé el cambio `cfe725f` y pasaron las 4 pruebas de `node --test prueba.js`, incluidas tres series de 30 pulsaciones.
+
+También simulé en Node las 12 posibles primeras excusas y las 11 opciones siguientes para cada una. Obtuve 132 pares distintos, sin repeticiones consecutivas. No hice la prueba manual en el navegador.
