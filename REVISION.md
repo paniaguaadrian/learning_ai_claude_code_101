@@ -1,6 +1,6 @@
 # Revisión
 
-Estado: Por revisar
+Estado: Nada que revisar
 
 ## Tarea
 
@@ -30,3 +30,11 @@ No se ha probado a mano, con doble clic desde el Finder, en Safari o Firefox ni 
 ## Dudas
 
 - La altura fija de la caja está calculada para las excusas actuales. Una mucho más larga, o una letra muy ampliada, la haría crecer (el texto no se corta).
+
+## Resultado
+
+Sin fallos en el rediseño. Revisé el cambio `1e7bf01`, confirmé que el script sigue idéntico y pasaron las 5 pruebas de `node --test prueba.js`.
+
+En Chrome sin ventana a 320 px, la caja midió 160 px tanto al inicio como con cada una de las 12 excusas. No hubo desplazamiento lateral y la transición del botón duró 0 s con movimiento reducido. Revisé el foco y el efecto de pulsación en el CSS, sin probarlos a mano.
+
+Nota para el cierre, fuera del alcance del rediseño. La prueba manual de `AGENTS.md` aún indica que la excusa aparece debajo del botón. Al pulsarlo, aparece encima. Conviene actualizar esa indicación cuando se revise la guía.
