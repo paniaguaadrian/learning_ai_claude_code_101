@@ -6,7 +6,7 @@
   <title>Generador de excusas absurdas</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem 1rem; background: #FFF8E7; color: #1E1E24; font-family: system-ui, sans-serif; text-align: center; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: start center; padding: max(1.5rem, calc(50vh - 17rem)) 1rem 1.5rem; background: #FFF8E7; color: #1E1E24; font-family: system-ui, sans-serif; text-align: center; }
     main { width: 100%; max-width: 30rem; padding: 1.5rem 1rem; background: #FFFFFF; border: 3px solid #1E1E24; border-radius: 1rem; box-shadow: 8px 8px 0 #1E1E24; }
     h1 { display: inline-block; margin: 0 0 1.5rem; padding: 0.4rem 0.9rem; background: #FFD166; border: 3px solid #1E1E24; border-radius: 0.6rem; font-size: 1.15rem; line-height: 1.3; transform: rotate(-2deg); }
     /* La altura mínima deja sitio a la excusa más larga en una pantalla de 320 px. */
@@ -16,6 +16,11 @@
     button:active { transform: translateY(5px); box-shadow: none; }
     button:focus-visible { outline: 3px solid #1E1E24; outline-offset: 6px; }
     .insignia { display: inline-block; margin: 1.5rem 0 0; padding: 0.3rem 0.9rem; border: 2px solid #1E1E24; border-radius: 999px; font-size: 0.95rem; }
+    #gif { display: block; width: 100%; max-width: 13rem; height: auto; margin: 1rem auto 0; border: 3px solid #1E1E24; border-radius: 0.75rem; }
+    #gif[hidden] { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      #gif { display: none; }
+    }
     @media (prefers-reduced-motion: no-preference) {
       button { transition: transform 0.08s, box-shadow 0.08s; }
     }
@@ -28,6 +33,7 @@
     <button id="boton" type="button">Dame una excusa</button>
     <br>
     <p class="insignia">Excusas pedidas: <span id="contador">0</span></p>
+    <img id="gif" alt="" width="240" height="180" hidden>
   </main>
 
   <script>
@@ -46,22 +52,42 @@
       "Mi planta me estaba contando algo muy largo."
     ];
 
+    // Para cambiar los GIFs: deja el archivo en la carpeta gifs/ y pon aquí su nombre.
+    const gifs = [
+      "caracol.gif",
+      "tostadora.gif",
+      "planta.gif",
+      "calcetines.gif",
+      "gato.gif"
+    ];
+
     const boton = document.getElementById("boton");
     const texto = document.getElementById("excusa");
 
     const contador = document.getElementById("contador");
+    const imagen = document.getElementById("gif");
     let anterior = -1;
+    let gifAnterior = -1;
     let pedidas = 0;
 
+    // Posición al azar en una lista de ese tamaño, sin repetir la anterior.
+    function sortear(total, previa) {
+      let elegida = Math.floor(Math.random() * (previa < 0 ? total : total - 1));
+      if (previa >= 0 && elegida >= previa) elegida++;
+      return elegida;
+    }
+
     boton.addEventListener("click", () => {
-      // A partir de la segunda vez se sortea entre todas menos la anterior.
-      const opciones = anterior < 0 ? excusas.length : excusas.length - 1;
-      let elegida = Math.floor(Math.random() * opciones);
-      if (anterior >= 0 && elegida >= anterior) elegida++;
-      anterior = elegida;
-      texto.textContent = excusas[elegida];
+      anterior = sortear(excusas.length, anterior);
+      texto.textContent = excusas[anterior];
       pedidas++;
       contador.textContent = pedidas;
+
+      imagen.hidden = pedidas % 3 !== 0;
+      if (!imagen.hidden) {
+        gifAnterior = sortear(gifs.length, gifAnterior);
+        imagen.src = "gifs/" + gifs[gifAnterior];
+      }
     });
   </script>
 </body>

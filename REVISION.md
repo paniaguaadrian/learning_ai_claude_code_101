@@ -1,40 +1,33 @@
 # Revisión
 
-Estado: Nada que revisar
+Estado: Por revisar
 
 ## Tarea
 
-Rediseño estilo tarjeta cómic
+Un GIF cada 3 excusas
 
 ## Qué se ha cambiado
 
-- `index.html`: CSS nuevo y contenedores HTML (una tarjeta `main`, la excusa encima del botón, el contador como insignia). El título hace de etiqueta amarilla. El mensaje inicial «Aquí saldrá tu excusa.» se pone con CSS, así `#excusa` sigue vacío. El `<script>` no cambia.
+- `gifs/` (nueva): 5 GIFs propios de 240×180, dibujados para este proyecto (caracol, tostadora, planta, calcetines y gato con despertador).
+- `index.html`: en las excusas 3, 6, 9… muestra debajo del contador un GIF al azar, distinto del anterior; en las demás lo esconde. Con «reducir movimiento» el CSS no lo muestra. El sorteo sin repetir es ahora una función que usan las excusas y los GIFs. La tarjeta ya no se centra en vertical, sino que queda anclada arriba, para que el botón no se mueva cuando sale o desaparece el GIF.
+- `prueba.js`: dos pruebas nuevas (múltiplos de 3 sin repetir, y archivos de `gifs/`). La prueba que prohíbe cargas de internet no cambia.
+- `AGENTS.md`: cómo cambiar los GIFs.
 
 ## Cómo probarlo
 
 1. `node --test prueba.js`
-2. Doble clic en `index.html`. Mirar el diseño, pulsar el botón (se hunde), recargar y usar Tab (se ve el foco).
-3. Estrechar a 320 px: no debe haber desplazamiento lateral. Activar «reducir movimiento»: sin animación.
+2. Sin internet, doble clic en `index.html` y pulsar el botón: GIF en la 3, 6, 9… y en las demás no.
+3. Activar «reducir movimiento»: no debe verse ningún GIF.
 
-Comprobado al construir: las 5 pruebas pasan y el `<script>` es idéntico al anterior. En Chrome sin ventana, sobre `index.html`, a 320 y 1100 px de ancho:
+Comprobado al construir: las 7 pruebas pasan. En Chrome sin ventana, abriendo `index.html` como archivo local y con 30 clics de ratón a 320 y 1100 px de ancho:
 
-- La caja mide 160 px vacía, al pulsar y con cada una de las 12 excusas.
-- No hay desplazamiento lateral.
-- Con el ratón pulsado el botón baja 5 px y pierde la sombra.
-- Con Tab aparece el borde de foco.
-- Con «reducir movimiento» la transición dura 0 s.
-- He mirado capturas de la pantalla a 320 y 1100 px.
+- El GIF salió solo en los múltiplos de 3, se cargó siempre y nunca se repitió seguido.
+- No hubo desplazamiento lateral y el botón no se movió.
+- En 320×640 el GIF cabe entero; el borde inferior de la tarjeta queda fuera y hay algo de desplazamiento vertical.
+- Con «reducir movimiento» no se vio ningún GIF.
 
-No se ha probado a mano, con doble clic desde el Finder, en Safari o Firefox ni en un móvil real.
+No se ha probado a mano, con doble clic desde el Finder, en Safari o Firefox ni en un móvil real. La animación solo la he mirado en fotogramas sueltos, no en movimiento.
 
 ## Dudas
 
-- La altura fija de la caja está calculada para las excusas actuales. Una mucho más larga, o una letra muy ampliada, la haría crecer (el texto no se corta).
-
-## Resultado
-
-Sin fallos en el rediseño. Revisé el cambio `1e7bf01`, confirmé que el script sigue idéntico y pasaron las 5 pruebas de `node --test prueba.js`.
-
-En Chrome sin ventana a 320 px, la caja midió 160 px tanto al inicio como con cada una de las 12 excusas. No hubo desplazamiento lateral y la transición del botón duró 0 s con movimiento reducido. Revisé el foco y el efecto de pulsación en el CSS, sin probarlos a mano.
-
-Nota para el cierre, fuera del alcance del rediseño. La prueba manual de `AGENTS.md` aún indica que la excusa aparece debajo del botón. Al pulsarlo, aparece encima. Conviene actualizar esa indicación cuando se revise la guía.
+- El programa que dibujó los GIFs no está en el proyecto: los GIFs son archivos normales que se pueden sustituir.

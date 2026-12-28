@@ -36,4 +36,5 @@ Las instrucciones de cada paso están en `roles/`. Haz solo el paso que te pidan
 
 - **Abrir la app:** doble clic en `index.html` (o `open index.html`). No hay que instalar nada ni tener internet.
 - **Probar a mano:** pulsa «Dame una excusa»; debe aparecer una excusa encima del botón.
+- **Cambiar los GIFs:** salen en las excusas 3, 6, 9… (con «reducir movimiento» activado no se ven). Están en `gifs/`. Para cambiarlos, deja ahí el archivo `.gif` y pon su nombre en la lista `gifs` de `index.html` (mínimo 5, sin espacios ni acentos). Se ven mejor con proporción 4:3 (por ejemplo, 240×180).
 - **Pruebas automáticas:** `node --test prueba.js` (solo para desarrollar; la app no necesita Node).

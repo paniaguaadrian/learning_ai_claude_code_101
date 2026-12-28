@@ -7,18 +7,19 @@ const vm = require("node:vm");
 
 const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 
-// Ejecuta el script de la página con un botón y un párrafo de mentira.
+// Ejecuta el script de la página con elementos de mentira.
 function abrir(azar) {
   let pulsar;
   const texto = { textContent: "" };
   const boton = { addEventListener: (_, funcion) => { pulsar = funcion; } };
   const contador = { textContent: "0" };
-  const document = { getElementById: (id) => ({ boton, excusa: texto, contador })[id] };
+  const gif = { src: "", hidden: true };
+  const document = { getElementById: (id) => ({ boton, excusa: texto, contador, gif })[id] };
   const Math_ = Object.create(Math);
   Math_.random = () => azar;
   const script = html.match(/<script>([\s\S]*)<\/script>/)[1];
-  const excusas = vm.runInNewContext(script + "\nexcusas;", { document, Math: Math_ });
-  return { excusas, texto, contador, pulsar: () => pulsar() };
+  const { excusas, gifs } = vm.runInNewContext(script + "\n({ excusas, gifs });", { document, Math: Math_ });
+  return { excusas, gifs, texto, contador, gif, pulsar: () => pulsar() };
 }
 
 test("hay al menos 10 excusas distintas", () => {
@@ -55,6 +56,34 @@ test("el contador empieza en 0 y suma 1 con cada pulsación", () => {
   for (let i = 1; i <= 30; i++) {
     pagina.pulsar();
     assert.strictEqual(String(pagina.contador.textContent), String(i));
+  }
+});
+
+test("el GIF sale solo en las excusas 3, 6, 9… y no repite el anterior", () => {
+  assert.match(html, /<img id="gif"[^>]* hidden>/);
+  for (const azar of [0, 0.5, 0.9999]) {
+    const pagina = abrir(azar);
+    let antes = "";
+    for (let i = 1; i <= 30; i++) {
+      pagina.pulsar();
+      assert.strictEqual(pagina.gif.hidden, i % 3 !== 0, `excusa ${i}`);
+      if (i % 3 === 0) {
+        assert.ok(pagina.gifs.some((nombre) => pagina.gif.src === "gifs/" + nombre));
+        assert.notStrictEqual(pagina.gif.src, antes);
+        antes = pagina.gif.src;
+      }
+    }
+  }
+});
+
+test("hay al menos 5 GIFs distintos y están en gifs/", () => {
+  const { gifs } = abrir(0);
+  assert.ok(new Set(gifs).size >= 5);
+  for (const nombre of gifs) {
+    // Solo nombres de archivo: nada de direcciones ni de otras carpetas.
+    assert.match(nombre, /^[\w-]+\.gif$/);
+    const cabecera = fs.readFileSync(path.join(__dirname, "gifs", nombre)).toString("latin1", 0, 6);
+    assert.match(cabecera, /^GIF8[79]a$/);
   }
 });
 
