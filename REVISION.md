@@ -1,6 +1,6 @@
 # Revisión
 
-Estado: Por revisar
+Estado: Nada que revisar
 
 ## Tarea
 
@@ -31,3 +31,11 @@ No se ha probado a mano, con doble clic desde el Finder, en Safari o Firefox ni 
 ## Dudas
 
 - El programa que dibujó los GIFs no está en el proyecto: los GIFs son archivos normales que se pueden sustituir.
+
+## Resultado
+
+Sin fallos que corregir. Revisé el cambio `368e239` y pasaron las 7 pruebas de `node --test prueba.js`.
+
+Abrí el archivo local en Chrome sin ventana, con la red desactivada y a 320 px de ancho. En 90 pulsaciones automáticas aparecieron 30 GIFs, solo en los múltiplos de 3 y sin repeticiones consecutivas. Se cargaron los cinco archivos. Con «reducir movimiento» activado no se mostró ningún GIF en otras 90 pulsaciones. No hubo desplazamiento lateral en ninguna serie.
+
+No probé el doble clic desde Finder ni otros navegadores.
