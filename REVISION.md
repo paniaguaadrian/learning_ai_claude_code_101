@@ -1,34 +1,24 @@
 # Revisión
 
-Estado: Nada que revisar
+Estado: Por revisar
 
 ## Tarea
 
-Botón que da una excusa
+No repetir la excusa anterior
 
 ## Qué se ha cambiado
 
-- `index.html` (nuevo): la app, con un botón y 12 excusas propias que salen al azar.
-- `prueba.js` (nuevo): 3 pruebas sin dependencias.
-- `AGENTS.md`: cómo abrir y probar la app.
+- `index.html`: el botón recuerda la última excusa y sortea entre las demás.
+- `prueba.js`: una prueba nueva, 30 pulsaciones seguidas con el azar fijado en tres valores, sin repeticiones consecutivas.
+- `DECISIONES.md`: Adrian reabre el proyecto.
 
 ## Cómo probarlo
 
 1. `node --test prueba.js`
-2. Sin internet, doble clic en `index.html` y pulsar «Dame una excusa».
+2. Doble clic en `index.html` y pulsar «Dame una excusa» 30 veces: nunca debe salir la misma dos veces seguidas.
 
-Comprobado al construir: las 3 pruebas pasan. En Chrome sin ventana, abriendo el archivo local con la red desactivada, 30 clics dieron 30 excusas, sin errores. No se ha probado con doble clic desde el Finder ni en otros navegadores.
+Comprobado al construir: las 4 pruebas pasan. En Chrome sin ventana, sobre una copia temporal de `index.html` que pulsa el botón por código 3000 veces: 0 repeticiones seguidas, 0 textos vacíos y salieron las 12 excusas. No se ha probado con clics a mano, con doble clic desde el Finder ni en otros navegadores.
 
 ## Dudas
 
-- Puede salir la misma excusa dos veces seguidas. Es la siguiente tarea del plan.
-- `prueba.js` es un segundo archivo. La app sigue siendo solo `index.html`, como dice `DECISIONES.md`.
-- La idea habla de «23 AIs»; la investigación supone que es una errata por las tres IA.
-
-## Resultado
-
-Sin fallos que corregir en «Botón que da una excusa». Revisé los cambios de Git y confirmé que `index.html` contiene todo lo necesario para funcionar sin conexión y que `AGENTS.md` explica cómo abrirlo y probarlo.
-
-Pasaron las 3 pruebas de `node --test prueba.js`. Además, simulé clics en Node con valores de azar controlados y comprobé que el botón puede mostrar cada una de las 12 excusas distintas. No repetí la prueba en navegador ni el doble clic desde Finder.
-
-Evitar repeticiones consecutivas corresponde a la siguiente tarea del plan.
+- Una excusa puede volver a salir después de otra distinta. La tarea solo pide que no salga dos veces seguidas.

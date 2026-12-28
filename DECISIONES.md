@@ -2,6 +2,10 @@
 
 Lo más reciente, arriba. Cada decisión lleva fecha, qué se eligió y por qué.
 
+## 2026-12-28: proyecto reabierto
+
+Adrian reabre el proyecto para seguir con las tareas pendientes del plan, empezando por «No repetir la excusa anterior». Sustituye al cierre de abajo.
+
 ## 2026-12-28: proyecto cerrado tras la primera tarea
 
 Adrian probó la app en el navegador, funciona y decide cerrar el proyecto. «No repetir la excusa anterior» y «Contador de excusas» quedan sin hacer.

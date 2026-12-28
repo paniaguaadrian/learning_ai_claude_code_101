@@ -34,8 +34,15 @@
     const boton = document.getElementById("boton");
     const texto = document.getElementById("excusa");
 
+    let anterior = -1;
+
     boton.addEventListener("click", () => {
-      texto.textContent = excusas[Math.floor(Math.random() * excusas.length)];
+      // A partir de la segunda vez se sortea entre todas menos la anterior.
+      const opciones = anterior < 0 ? excusas.length : excusas.length - 1;
+      let elegida = Math.floor(Math.random() * opciones);
+      if (anterior >= 0 && elegida >= anterior) elegida++;
+      anterior = elegida;
+      texto.textContent = excusas[elegida];
     });
   </script>
 </body>

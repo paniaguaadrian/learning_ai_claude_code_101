@@ -34,6 +34,20 @@ test("al pulsar sale una excusa, desde la primera hasta la última", () => {
   }
 });
 
+test("en 30 pulsaciones nunca sale la misma dos veces seguidas", () => {
+  // Con el azar clavado en un valor, sin la protección se repetiría siempre.
+  for (const azar of [0, 0.5, 0.9999]) {
+    const pagina = abrir(azar);
+    let antes = "";
+    for (let i = 0; i < 30; i++) {
+      pagina.pulsar();
+      assert.ok(pagina.excusas.includes(pagina.texto.textContent));
+      assert.notStrictEqual(pagina.texto.textContent, antes);
+      antes = pagina.texto.textContent;
+    }
+  }
+});
+
 test("no carga nada de fuera", () => {
   assert.doesNotMatch(html, /https?:|<link|src=|@import|fetch\(/);
 });
