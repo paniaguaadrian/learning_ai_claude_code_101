@@ -16,7 +16,7 @@ Será un único archivo (`index.html`) con el HTML, el CSS y el JavaScript dentr
   - Terminada cuando: al abrir `index.html` con doble clic y sin internet hay un botón y, al pulsarlo, aparece una excusa al azar de una lista propia de al menos 10; y `AGENTS.md` explica cómo abrir y probar la app.
 - [x] No repetir la excusa anterior
   - Terminada cuando: al pulsar 30 veces seguidas, nunca sale la misma excusa dos veces seguidas.
-- [ ] Contador de excusas
+- [x] Contador de excusas
   - Terminada cuando: la página muestra cuántas excusas se han pedido, empieza en 0, suma 1 con cada pulsación y vuelve a 0 al recargar.
 
 ## Fuera de esta versión

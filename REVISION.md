@@ -1,6 +1,6 @@
 # Revisión
 
-Estado: Por revisar
+Estado: Nada que revisar
 
 ## Tarea
 
@@ -21,3 +21,9 @@ Comprobado al construir: las 5 pruebas pasan. En Chrome sin ventana, sobre una c
 ## Dudas
 
 Ninguna.
+
+## Resultado
+
+Sin fallos que corregir. Revisé el cambio `babec94` y pasaron las 5 pruebas de `node --test prueba.js`.
+
+En Node simulé 100 pulsaciones y comprobé que el contador empezó en 0 y sumó 1 en cada pulsación. Al simular una recarga en un entorno nuevo, volvió a 0 y pasó a 1 con el primer clic. No hice la prueba manual en el navegador.
