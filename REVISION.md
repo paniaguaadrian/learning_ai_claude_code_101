@@ -1,6 +1,6 @@
 # Revisión
 
-Estado: Por revisar
+Estado: Nada que revisar
 
 ## Tarea
 
@@ -36,3 +36,11 @@ No se ha probado a mano, con doble clic desde el Finder, con un lector de pantal
 ## Dudas
 
 - El cambio de tema usa `:has()`, que no existe en navegadores antiguos (Firefox anterior a la versión 121, por ejemplo): allí el botón no cambiaría nada.
+
+## Resultado
+
+Sin fallos que corregir. Revisé el cambio `0e283e1` y pasaron las 8 pruebas de `node --test prueba.js`.
+
+En Chrome sin ventana comprobé que Enter alterna entre los dos temas. A 320 px y sin conexión, Tab mostró el foco, Espacio activó el modo oscuro y la recarga restauró el claro. El botón quedó 12 px por encima de la tarjeta y no hubo desplazamiento lateral. La transición pasó de 0,3 s a 0 s con movimiento reducido.
+
+Verifiqué el cambio de `aria-pressed`. No probé un lector de pantalla real ni otros navegadores.
