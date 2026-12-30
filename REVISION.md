@@ -1,6 +1,6 @@
 # Revisión
 
-Estado: Por revisar
+Estado: Nada que revisar
 
 ## Tarea
 
@@ -26,3 +26,11 @@ Antes de subir se buscó en todos los archivos y en el historial: correos, rutas
 ## Dudas
 
 - El repositorio no tiene licencia: se puede ver, pero no se concede permiso para reutilizarlo.
+
+## Resultado
+
+Sin fallos que corregir en las dos tareas. Pasaron las 8 pruebas. Verifiqué la exclusión de los ajustes locales, la convención de commits y el correo noreply en la configuración local y en los 20 commits de main. Los mensajes y el contenido coinciden con el historial anterior a la reescritura. En los cambios de texto revisados no detecté correos personales, rutas privadas ni claves reconocibles.
+
+GitHub confirmó que el repositorio es público y Pages está desactivado. El remoto origin es el previsto y ambas ramas main apuntaban a `a900da6`. Comprobé las referencias a las capturas, las tablas, el enlace al historial y la presencia del diagrama en el HTML publicado. No comprobé visualmente el diagrama renderizado.
+
+Al cerrar las dos tareas, Claude debe subir el commit de cierre y volver a comparar main local con la remota.
