@@ -32,6 +32,10 @@ Las instrucciones de cada paso están en `roles/`. Haz solo el paso que te pidan
 - Pregunta antes de publicar, gastar dinero, enviar mensajes o borrar algo que no hayas creado tú.
 - No cambies el formato de las líneas `Estado:` ni de las casillas de `PLAN.md`: el dashboard las lee.
 
+## Commits
+
+Los commits nuevos usan Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `style:`) con el texto en español. Usa el correo `noreply` de GitHub que ya está configurado en esta carpeta: el repositorio es público.
+
 ## Cómo se arranca y se prueba
 
 - **Abrir la app:** doble clic en `index.html` (o `open index.html`). No hay que instalar nada ni tener internet.

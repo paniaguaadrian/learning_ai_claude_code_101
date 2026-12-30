@@ -2,6 +2,10 @@
 
 Lo más reciente, arriba. Cada decisión lleva fecha, qué se eligió y por qué.
 
+## 2026-12-30: repositorio público en GitHub
+
+Adrian aprueba subir el proyecto a `paniaguaadrian/learning_ai_claude_code_101` como público, con un README vistoso, porque quiere que forme parte de su CV; la condición es que no lleve información personal comprometida. Se usa `gh`, ya instalado y con sesión. El autor de los 3 commits con correo personal se cambia por la dirección `noreply` de GitHub, sin tocar contenido ni mensajes. Desde ahora, commits con Conventional Commits en español. Sin licencia, GitHub Pages ni Actions, que no se han pedido.
+
 ## 2026-12-30: modo oscuro con botón de sol y luna
 
 Adrian aprueba añadirlo, así que el modo oscuro deja de estar fuera de la versión. Se hace con variables CSS, un botón y dos iconos SVG propios dentro de `index.html`: funciona sin internet y conserva el estilo cómic. Empieza en claro y no guarda la elección, que es lo más sencillo. El botón va arriba de la página, no fijo, para no tapar la tarjeta en móvil. Se descartan las librerías externas (rompen el uso sin internet), invertir los colores con un filtro (estropea los GIFs) y la versión solo CSS con emojis (menos accesible).
