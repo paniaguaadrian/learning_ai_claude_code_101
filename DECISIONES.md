@@ -2,6 +2,10 @@
 
 Lo más reciente, arriba. Cada decisión lleva fecha, qué se eligió y por qué.
 
+## 2026-12-30: modo oscuro con botón de sol y luna
+
+Adrian aprueba añadirlo, así que el modo oscuro deja de estar fuera de la versión. Se hace con variables CSS, un botón y dos iconos SVG propios dentro de `index.html`: funciona sin internet y conserva el estilo cómic. Empieza en claro y no guarda la elección, que es lo más sencillo. El botón va arriba de la página, no fijo, para no tapar la tarjeta en móvil. Se descartan las librerías externas (rompen el uso sin internet), invertir los colores con un filtro (estropea los GIFs) y la versión solo CSS con emojis (menos accesible).
+
 ## 2026-12-28: GIFs propios en una carpeta `gifs/`
 
 Adrian aprueba mostrar un GIF cada 3 excusas. Los GIFs son propios y van en `gifs/`, junto a `index.html`; los nombres se listan dentro de `index.html`. Así funciona sin internet ni claves y el código sigue legible. Cambia en parte «un único index.html sin dependencias»: ya no es un solo archivo, pero sigue sin cargar nada de internet. Se descartan incrustarlos en base64 (engorda y ensucia el archivo) y GIPHY (necesita internet, cuenta y una clave visible en la página).
