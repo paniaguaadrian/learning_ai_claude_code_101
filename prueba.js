@@ -14,12 +14,19 @@ function abrir(azar) {
   const boton = { addEventListener: (_, funcion) => { pulsar = funcion; } };
   const contador = { textContent: "0" };
   const gif = { src: "", hidden: true };
-  const document = { getElementById: (id) => ({ boton, excusa: texto, contador, gif })[id] };
+  let pulsarTema;
+  const atributos = { "aria-pressed": "false" };
+  const tema = {
+    addEventListener: (_, funcion) => { pulsarTema = funcion; },
+    getAttribute: (nombre) => atributos[nombre],
+    setAttribute: (nombre, valor) => { atributos[nombre] = valor; },
+  };
+  const document = { getElementById: (id) => ({ boton, excusa: texto, contador, gif, tema })[id] };
   const Math_ = Object.create(Math);
   Math_.random = () => azar;
   const script = html.match(/<script>([\s\S]*)<\/script>/)[1];
   const { excusas, gifs } = vm.runInNewContext(script + "\n({ excusas, gifs });", { document, Math: Math_ });
-  return { excusas, gifs, texto, contador, gif, pulsar: () => pulsar() };
+  return { excusas, gifs, texto, contador, gif, pulsar: () => pulsar(), atributos, pulsarTema: () => pulsarTema() };
 }
 
 test("hay al menos 10 excusas distintas", () => {
@@ -85,6 +92,22 @@ test("hay al menos 5 GIFs distintos y están en gifs/", () => {
     const cabecera = fs.readFileSync(path.join(__dirname, "gifs", nombre)).toString("latin1", 0, 6);
     assert.match(cabecera, /^GIF8[79]a$/);
   }
+});
+
+test("el botón de tema cambia a oscuro y vuelve a claro sin tocar lo demás", () => {
+  // La página arranca en claro, así que al recargar vuelve a claro.
+  assert.match(html, /<button id="tema"[^>]*aria-label="Modo oscuro" aria-pressed="false"/);
+  const pagina = abrir(0);
+  pagina.pulsar();
+  const excusa = pagina.texto.textContent;
+  for (const esperado of ["true", "false", "true"]) {
+    pagina.pulsarTema();
+    assert.strictEqual(pagina.atributos["aria-pressed"], esperado);
+  }
+  assert.strictEqual(pagina.texto.textContent, excusa);
+  assert.strictEqual(String(pagina.contador.textContent), "1");
+  const oscuro = html.match(/:root:has\(#tema\[aria-pressed="true"\]\) \{([^}]*)\}/)[1];
+  for (const color of ["#14141B", "#22222E", "#F7F4EA", "#E8E2D0", "#1A3A3A"]) assert.ok(oscuro.includes(color), color);
 });
 
 test("no carga nada de fuera", () => {
